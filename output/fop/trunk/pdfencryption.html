@@ -1916,10 +1916,8 @@ h2:hover > .headerlink, h3:hover > .headerlink, h1:hover > .headerlink, h6:hover
 </code></pre></div>
 
 <p>To sign a PDF you need a PKCS#12 keystore. One can be generated with the openssl command line tool:</p>
-<div class="highlight"><pre><span></span><code><span class="err">openssl req -new -newkey rsa:4096 -nodes -keyout my.key -out my.csr</span>
-<span class="err">openssl x509 -req -sha256 -days 365 -in my.csr -signkey my.key -out my.pem</span>
-<span class="err">cat my.key my.pem &gt; my2.pem</span>
-<span class="err">openssl pkcs12 -export -in my2.pem -out mykeystore.pkcs12 -name myAlias</span>
+<div class="highlight"><pre><span></span><code><span class="err">openssl req -x509 -newkey rsa:4096 -sha256 -days 365 -nodes -keyout my.key -out my.pem</span>
+<span class="err">openssl pkcs12 -export -inkey my.key -in my.pem -out mykeystore.pkcs12 -name myAlias</span>
 </code></pre></div>
 
 <p>Then add a <code>sign-params</code> element to the PDF renderer section of the <a href="configuration.html">configuration file</a>:</p>
