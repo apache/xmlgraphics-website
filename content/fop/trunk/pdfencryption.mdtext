@@ -29,7 +29,7 @@ Signing requires BouncyCastle on the classpath. Add these to your classpath or M
 
 To sign a PDF you need a PKCS#12 keystore. One can be generated with the openssl command line tool:
 
-    openssl req -x509 -newkey rsa:4096 -sha256 -days 365 -nodes -keyout my.key -out my.pem
+    openssl req -x509 -newkey rsa:4096 -sha256 -days 365 -nodes -subj "/CN=Example Corp" -keyout my.key -out my.pem
     openssl pkcs12 -export -inkey my.key -in my.pem -out mykeystore.pkcs12 -name myAlias
 
 Then add a `sign-params` element to the PDF renderer section of the [configuration file](configuration.html):
