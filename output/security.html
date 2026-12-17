@@ -418,6 +418,9 @@ h2:hover > .headerlink, h3:hover > .headerlink, h1:hover > .headerlink, h6:hover
 </tr>
 </tbody>
 </table>
+<h2 id="Scope">Scope of Security Reports</h2>
+<p>The SVG specification sets no limits on the size or complexity of a document, and valid content can legitimately require an arbitrary amount of time or memory to process. A small document can expand into a large amount of work, for example through nested <code>use</code> references. Apache Batik and the projects that embed it do not bound the time or memory used to process a document. Applications that process SVG from untrusted sources should run the processing with time and memory limits, preferably in a separate process.</p>
+<p>Reports that a crafted but valid document uses excessive CPU time or memory, or causes a <code>StackOverflowError</code> or <code>OutOfMemoryError</code>, are treated as hardening requests rather than security vulnerabilities. Please file them in our <a href="http://xmlgraphics.apache.org/commons/bugs.html">bug reporting system</a>. Failure to detect content that the relevant specification defines as an error, such as circular references, may still be handled as a security issue.</p>
 <h2 id="ReportingSecurityProblems">Reporting New Security Problems with the Apache XML Graphics Sub Projects</h2>
 <p>Please report problems to the private security mailing list of the ASF Security Team, before disclosing them in a public forum. See the page of the <a href="https://www.apache.org/security/">ASF Security Team</a> for further information and contact information.</p>
 <p><strong>IMPORTANT</strong></p>
