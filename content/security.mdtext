@@ -44,6 +44,12 @@ The *Apache&reg; XML Graphics Project* has collected its Security related inform
 |-----|-------------|----------|----------|---------|--------------|----------|
 | [CVE-2020-11988](https://www.cve.org/CVERecord?id=CVE-2020-11988) | XXE vulnerability | medium | Commons 2.6 | 2.4 and earlier | 2021-02-24 | 2021-01-20 |
 
+##Scope of Security Reports { #Scope}
+
+The SVG specification sets no limits on the size or complexity of a document, and valid content can legitimately require an arbitrary amount of time or memory to process. A small document can expand into a large amount of work, for example through nested `use` references. Apache Batik and the projects that embed it do not bound the time or memory used to process a document. Applications that process SVG from untrusted sources should run the processing with time and memory limits, preferably in a separate process.
+
+Reports that a crafted but valid document uses excessive CPU time or memory, or causes a `StackOverflowError` or `OutOfMemoryError`, are treated as hardening requests rather than security vulnerabilities. Please file them in our [bug reporting system](http://xmlgraphics.apache.org/commons/bugs.html). Failure to detect content that the relevant specification defines as an error, such as circular references, may still be handled as a security issue.
+
 ##Reporting New Security Problems with the Apache XML Graphics Sub Projects { #ReportingSecurityProblems}
 
 Please report problems to the private security mailing list of the ASF Security Team, before disclosing them in a public forum. See the page of the [ASF Security Team](https://www.apache.org/security/) for further information and contact information.
